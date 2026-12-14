@@ -4,15 +4,18 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
 <style>
   html,body{margin:0;height:100%;background:#0b1e3a;font-family:Georgia,serif}
-  #bar{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,30,58,.94);padding:10px 14px;color:#f2e7c9}
-  #bar h1{font-size:16px;margin:0 0 8px;font-weight:normal;letter-spacing:.06em}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:12;background:rgba(11,30,58,.94);padding:8px 12px;color:#f2e7c9;display:flex;align-items:center;gap:10px}
+  #bar h1{font-size:14.5px;margin:0;font-weight:normal;letter-spacing:.06em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #menuBtn{background:#c9a45c;border:1px solid #c9a45c;color:#0b1e3a;padding:7px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:bold;flex:none}
+  #btnsWrap{position:fixed;top:47px;left:0;right:0;z-index:11;background:rgba(11,30,58,.97);padding:10px 12px;max-height:46vh;overflow-y:auto;display:none;border-bottom:2px solid #c9a45c}
+  #btnsWrap.open{display:block}
   .btn{background:transparent;border:1px solid #c9a45c;color:#f2e7c9;padding:6px 11px;margin:0 5px 5px 0;border-radius:20px;font-size:12.5px;cursor:pointer}
   .btn.on{background:#c9a45c;color:#0b1e3a}
-  #pano{position:absolute;top:118px;bottom:0;left:0;right:0}
+  #pano{position:absolute;top:47px;bottom:0;left:0;right:0}
   #hint{position:fixed;bottom:26px;left:0;right:0;text-align:center;color:#d8c690;font-size:12.5px;z-index:10;text-shadow:0 1px 3px #000}
   #foot{position:fixed;bottom:0;left:0;right:0;z-index:10;background:rgba(11,30,58,.94);color:#9db1cf;font-size:10.5px;text-align:center;padding:5px 8px;font-family:Arial,sans-serif}
 </style></head><body>
-<div id="bar"><h1>360° TOURS — THE 25-STORY GLASS TOWER · DMC RESIDENCE</h1><span id="btns"></span></div>
+<div id="bar"><h1>360° TOURS — THE 25-STORY GLASS TOWER · DMC RESIDENCE</h1><button id="menuBtn">Rooms ▾</button></div><div id="btnsWrap"><span id="btns"></span></div>
 <div id="pano"></div>
 <div id="hint">Drag to look around · Pinch or scroll to zoom</div>
 <div id="foot">© 2026 DMC Residence. All rights reserved. Designs, plans, renderings and tours on this site are original works of DMC Residence, protected under U.S. copyright law, and may not be reproduced or distributed without prior written permission. Renderings are artistic concepts for illustration only.</div>
@@ -23,10 +26,11 @@ var META = [["studioLiving", "Studio \u2014 Living", "Studio \u00b7 950 SF \u00b
 var cfg = {default:{firstScene:META[0][0], autoLoad:true, showControls:true, compass:false}, scenes:{}};
 META.forEach(function(s){ cfg.scenes[s[0]] = {title:s[2], type:"equirectangular", panorama:DATA[s[0]]}; });
 var viewer = pannellum.viewer("pano", cfg);
+document.getElementById("menuBtn").onclick=function(){ document.getElementById("btnsWrap").classList.toggle("open"); };
 var btns = document.getElementById("btns");
 META.forEach(function(s,i){
   var b=document.createElement("button"); b.className="btn"+(i==0?" on":""); b.textContent=s[1];
-  b.onclick=function(){ viewer.loadScene(s[0]); document.querySelectorAll(".btn").forEach(function(x){x.classList.remove("on")}); b.classList.add("on"); };
+  b.onclick=function(){ viewer.loadScene(s[0]); document.querySelectorAll(".btn").forEach(function(x){x.classList.remove("on")}); b.classList.add("on"); document.getElementById("btnsWrap").classList.remove("open"); };
   btns.appendChild(b);
 });
 </script></body></html>
